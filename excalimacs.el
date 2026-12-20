@@ -1245,7 +1245,8 @@ by cancellation; discard their eventual reply when the caller has timed out."
                     'browser target)))
 
 ;;;###autoload
-(org-link-set-parameters "excalimacs" :follow #'excalimacs--follow-link)
+(with-eval-after-load 'ol
+  (org-link-set-parameters "excalimacs" :follow #'excalimacs--follow-link))
 
 ;;;###autoload
 (defun excalimacs-open (path &optional action target)
